@@ -9,7 +9,14 @@
 
   const $ = id => document.getElementById(id);
 
+  // Banques de questions : chaque fichier js/jeopardy-*.js en ajoute une
+  // dans window.JEOPARDY_BANKS. La première est proposée par défaut.
+  const BANKS = window.JEOPARDY_BANKS || [];
+  let JEOPARDY = BANKS[0];
+  function useBank(id) { JEOPARDY = BANKS.find(b => b.id === id) || BANKS[0]; }
+
   // ---------- État ----------
+  // bank     : id de la banque de questions
   // teams    : [{ name }]
   // penalty  : true si une mauvaise réponse retire la valeur de la question
   // results  : { "c-q": { "indexÉquipe": "ok" | "ko" } }
@@ -84,6 +91,7 @@
     const inputs = $('jp-team-names').querySelectorAll('input');
     const teams = Array.from(inputs).map((inp, i) => ({ name: inp.value.trim() || `Équipe ${i + 1}` }));
     state = {
+      bank: JEOPARDY.id,
       teams,
       penalty: $('jp-penalty').checked,
       results: {},
@@ -96,7 +104,24 @@
 
   $('jp-resume-btn').addEventListener('click', showGame);
 
+  function renderBankChoice() {
+    const sel = $('jp-bank');
+    if (!sel.options.length) {
+      BANKS.forEach(b => {
+        const o = document.createElement('option');
+        o.value = b.id;
+        o.textContent = b.title;
+        sel.appendChild(o);
+      });
+      sel.addEventListener('change', () => { useBank(sel.value); renderBankChoice(); });
+    }
+    sel.value = JEOPARDY.id;
+    $('jp-bank-row').style.display = BANKS.length > 1 ? '' : 'none';
+    $('jp-setup-title').textContent = JEOPARDY.title || 'Jeopardy';
+  }
+
   function showSetup() {
+    renderBankChoice();
     $('jp-game').style.display = 'none';
     $('jp-setup').style.display = '';
     $('jp-resume-panel').style.display = load() ? '' : 'none';
@@ -107,6 +132,7 @@
   function showGame() {
     state = state || load();
     if (!state) return showSetup();
+    useBank(state.bank || 'examen1-a26'); // parties sauvegardées avant l'ajout des banques
     $('jp-setup').style.display = 'none';
     $('jp-game').style.display = '';
     renderBoard();
@@ -123,7 +149,15 @@
     cats.forEach(cat => {
       const h = document.createElement('div');
       h.className = 'jp-cat';
-      h.textContent = cat.name;
+      if (cat.label) {
+        const l = document.createElement('span');
+        l.className = 'jp-cat-label';
+        l.textContent = cat.label;
+        h.appendChild(l);
+      }
+      const n = document.createElement('span');
+      n.textContent = cat.name;
+      h.appendChild(n);
       grid.appendChild(h);
     });
 
@@ -188,6 +222,7 @@
     if (!confirm('Commencer une nouvelle partie ? Le pointage actuel sera effacé.')) return;
     setupNames = state.teams.map(t => t.name);
     setupCount = state.teams.length;
+    useBank(state.bank || 'examen1-a26'); // parties sauvegardées avant l'ajout des banques
     $('jp-penalty').checked = state.penalty;
     clearSaved();
     state = null;
@@ -369,6 +404,5 @@
   });
 
   // ---------- Démarrage ----------
-  $('jp-setup-title').textContent = JEOPARDY.title || 'Jeopardy';
   if (load()) showGame(); else showSetup();
 })();

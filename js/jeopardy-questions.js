@@ -7,7 +7,9 @@
 //   le nombre de calculs ; il n'a aucun effet sur les points.
 // - "text" et "answer" acceptent du LaTeX entre $...$ ou $$...$$
 //   (chaque backslash doit être doublé dans la chaîne JavaScript).
-const JEOPARDY = {
+window.JEOPARDY_BANKS = window.JEOPARDY_BANKS || [];
+window.JEOPARDY_BANKS.push({
+  id: 'examen1-a26',
   title: "STT-2902 — Révision de l'examen 1",
   categories: [
     {
@@ -175,4 +177,4 @@ const JEOPARDY = {
       ]
     }
   ]
-};
+});

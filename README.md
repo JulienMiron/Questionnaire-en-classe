@@ -312,14 +312,20 @@ Un tableau de Jeopardy à projeter en classe. Tout se passe sur l'écran de
 l'animateur : **pas de connexion, pas de code de partie, pas de Firebase**.
 
 - `jeopardy.html` / `js/jeopardy.js` — le jeu
-- `js/jeopardy-questions.js` — **la banque de questions à modifier**
-  (actuellement : révision de l'examen 1 A26 de STT-2902, en quatre
-  catégories : échantillonnage, statistiques descriptives, estimation
-  ponctuelle, intervalles de confiance)
+- les **banques de questions**, une par fichier :
+  - `js/jeopardy-recapitulatif.js` — récapitulatif de la session A26 de
+    STT-2902 : six catégories, une par station du rallye statistique
+    (échantillonnage ; statistiques descriptives ; variables aléatoires et
+    distributions ; estimation et intervalles de confiance ; tests
+    d'hypothèses ; régression et test d'indépendance), six questions chacune ;
+  - `js/jeopardy-questions.js` — révision de l'examen 1 A26 de STT-2902, en
+    quatre catégories (échantillonnage, statistiques descriptives, estimation
+    ponctuelle, intervalles de confiance)
 
 ## Déroulement
 
-1. Sur la page d'accueil, choisis **Jeopardy**, indique le nombre d'équipes
+1. Sur la page d'accueil, choisis **Jeopardy**, choisis la banque de
+   questions dans la liste **Questions**, indique le nombre d'équipes
    (2 à 8) et, si tu veux, leurs noms.
 2. Coche **Une mauvaise réponse fait perdre la valeur de la question** si tu
    veux la règle du vrai Jeopardy ; sinon, une mauvaise réponse vaut 0.
@@ -341,7 +347,14 @@ perdre (**Nouvelle partie** remet tout à zéro).
 
 ## Modifier les questions
 
-Dans `js/jeopardy-questions.js`, chaque catégorie a un nom et une liste de
-questions avec `value`, `time`, `text` et `answer`. Le texte et la réponse
+Dans chaque fichier de banque, chaque catégorie a un nom (`name`), une
+petite étiquette facultative affichée au-dessus (`label`, par ex.
+« Station 1 · Sous l'océan ») et une liste de questions avec `value`, `time`,
+`text` et `answer`.
+
+Pour ajouter une banque, copie un de ces fichiers, change son `id` et son
+`title`, puis ajoute une ligne `<script src="js/mon-fichier.js"></script>`
+dans `jeopardy.html`, avant `js/jeopardy.js`. La première banque chargée est
+celle proposée par défaut. Le texte et la réponse
 acceptent du LaTeX (`$...$`, `$$...$$`, backslashs doublés) et un peu de HTML
 (`<strong>`, `<br>`, `<small>`).
