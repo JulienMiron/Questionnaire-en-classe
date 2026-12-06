@@ -114,13 +114,13 @@ window.JEOPARDY_BANKS.push({
         },
         {
           value: 300,
-          time: 60,
+          time: 180,
           text: "Le temps de trajet d'un étudiant suit une loi normale de moyenne $25$ min et d'écart type $5$ min. Quelle est la probabilité qu'un trajet dure plus de $32$ min ?<br><small>$P(Z \\le 1{,}4) = 0{,}9192$</small>",
           answer: "$$P(X > 32) = P\\left(Z > \\frac{32 - 25}{5}\\right) = P(Z > 1{,}4) = 1 - 0{,}9192 = 0{,}0808.$$"
         },
         {
           value: 400,
-          time: 90,
+          time: 180,
           text: "La masse d'une boîte de céréales suit une loi normale de moyenne $500$ g et d'écart type $12$ g. On prélève $16$ boîtes au hasard. Donnez la loi de la masse moyenne $\\bar{X}$ (nom et paramètres), puis calculez $P(\\bar{X} < 495)$.<br><small>$P(Z \\le 1{,}67) = 0{,}9525$</small>",
           answer: "$\\bar{X} \\sim N\\left(500,\\ \\dfrac{12^2}{16}\\right)$, soit une loi normale de moyenne $500$ et d'écart type $12/\\sqrt{16} = 3$ g.<br>$$P(\\bar{X} < 495) = P\\left(Z < \\frac{495 - 500}{3}\\right) = P(Z < -1{,}67) = 1 - 0{,}9525 = 0{,}0475.$$"
         },
@@ -132,9 +132,9 @@ window.JEOPARDY_BANKS.push({
         },
         {
           value: 600,
-          time: 180,
-          text: "Un quiz compte $8$ questions à choix multiples, chacune ayant $4$ choix de réponse. Un étudiant répond complètement au hasard. Combien de bonnes réponses obtient-il en moyenne ? Quelle est la probabilité qu'il en obtienne <strong>au moins 2</strong> ?",
-          answer: "Le nombre de bonnes réponses $X$ suit une loi binomiale de paramètres $n = 8$ et $p = 0{,}25$, donc $E(X) = 8(0{,}25) = 2$.<br>$P(X = 0) = 0{,}75^8 \\approx 0{,}1001$ et $P(X = 1) = 8(0{,}25)(0{,}75)^7 \\approx 0{,}2670$, d'où $$P(X \\ge 2) = 1 - 0{,}1001 - 0{,}2670 \\approx 0{,}6329.$$"
+          time: 90,
+          text: "Un quiz compte $8$ questions à choix multiples, chacune ayant $4$ choix de réponse. Un étudiant répond complètement au hasard. Combien de bonnes réponses obtient-il en moyenne ? Quelle est la probabilité qu'il n'en obtienne <strong>aucune</strong> ?",
+          answer: "Le nombre de bonnes réponses $X$ suit une loi binomiale de paramètres $n = 8$ et $p = 0{,}25$, donc $E(X) = 8(0{,}25) = 2$.<br>$$P(X = 0) = 0{,}75^8 \\approx 0{,}1001.$$"
         }
       ]
     },
@@ -156,9 +156,9 @@ window.JEOPARDY_BANKS.push({
         },
         {
           value: 300,
-          time: 90,
-          text: "Pour $n = 64$ étudiants, le temps de sommeil moyen est de $\\bar{x} = 6{,}8$ h, avec $s = 1{,}2$ h. Construisez un intervalle de confiance à $95\\,\\%$ pour le temps de sommeil moyen $\\mu$ de tous les étudiants.<br><small>$z_{0{,}025} = 1{,}96$</small>",
-          answer: "Comme $n = 64 > 30$, le TCL s'applique : $$6{,}8 \\pm 1{,}96 \\cdot \\frac{1{,}2}{\\sqrt{64}} = 6{,}8 \\pm 0{,}294$$ soit $[6{,}506\\,;\\ 7{,}094]$ h."
+          time: 120,
+          text: "Pour $n = 16$ étudiants, le temps de sommeil moyen est de $\\bar{x} = 6{,}8$ h, avec $s = 1{,}2$ h. En supposant que le temps de sommeil suit une loi normale, construisez un intervalle de confiance à $95\\,\\%$ pour le temps de sommeil moyen $\\mu$ de tous les étudiants.<br><small>$t_{0{,}025;15} = 2{,}131$ ; $z_{0{,}025} = 1{,}96$</small>",
+          answer: "$\\sigma$ est inconnu et la loi est normale : on utilise la loi de Student à $n - 1 = 15$ degrés de liberté. $$6{,}8 \\pm 2{,}131 \\cdot \\frac{1{,}2}{\\sqrt{16}} = 6{,}8 \\pm 0{,}639$$ soit $[6{,}161\\,;\\ 7{,}439]$ h."
         },
         {
           value: 400,
